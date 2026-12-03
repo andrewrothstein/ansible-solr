@@ -24,6 +24,11 @@
         dest: '{{ solr_tmp_archive }}'
         checksum: '{{ solr_checksum }}'
         mode: '644'
+        timeout: 120
+      register: solr_download
+      until: solr_download is succeeded
+      retries: 5
+      delay: 15
 
     - name: Unarchiving {{ solr_tmp_archive }} to {{ solr_parent_homedir }}
       become: true
