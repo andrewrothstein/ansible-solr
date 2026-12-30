@@ -3,7 +3,9 @@ solr_version: 10.1.0
 
 # closer.lua redirects to the dlcdn.apache.org CDN for current releases and to
 # archive.apache.org (heavily rate limited) for superseded ones
-solr_mirror: https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
+# The CDN only carries current releases. For an older version, override this with
+# https://archive.apache.org/dist/solr/solr or a mirror you trust.
+solr_mirror: https://dlcdn.apache.org/solr/solr
 solr_parent_homedir: /usr/local
 
 solr_checksums:
